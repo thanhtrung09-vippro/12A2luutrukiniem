@@ -1,0 +1,282 @@
+```html
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THPT Lê Duẩn - Tây Ninh | 3 Năm Gắn Bó & Góc Chia Sẻ</title>
+    <!-- Tải Tailwind CSS để tạo giao diện hiện đại, chuẩn responsive -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải font chữ Inter & Be Vietnam Pro hỗ trợ tiếng Việt đẹp mắt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tải bộ icon FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                    },
+                    colors: {
+                        school: {
+                            blue: '#1e40af',      // Xanh dương học đường chủ đạo
+                            light: '#3b82f6',     // Xanh dương sáng
+                            dark: '#1e3a8a',      // Xanh dương đậm
+                            gold: '#f59e0b',      // Vàng điểm nhấn
+                            goldHover: '#d97706',
+                            bg: '#f8fafc',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Hiệu ứng chuyển tab mượt mà */
+        .fade-in {
+            animation: fadeIn 0.35s ease-in-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Tùy chỉnh thanh cuộn */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-school-bg text-slate-800 font-sans antialiased flex flex-col min-h-screen">
+
+    <!-- ================= THANH ĐIỀU HƯỚNG (HEADER / NAVBAR) ================= -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Logo & Tên trường -->
+                <a href="#top" onclick="switchView('index')" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-gradient-to-br from-school-blue to-school-light flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-graduation-cap text-lg md:text-2xl text-amber-300"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-extrabold text-base md:text-lg text-school-dark leading-tight tracking-tight">THPT LÊ DUẨN</span>
+                        <span class="text-xs font-medium text-slate-500">Tây Ninh • Dự án 12A2</span>
+                    </div>
+                </a>
+
+                <!-- Menu điều hướng Desktop -->
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+                    <button onclick="navigateToSection('gioi-thieu')" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-school-blue hover:bg-blue-50 transition-colors">
+                        <i class="fa-solid fa-school mr-1.5 text-school-light"></i>Giới thiệu
+                    </button>
+                    <button onclick="navigateToSection('phong-trao')" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-school-blue hover:bg-blue-50 transition-colors">
+                        <i class="fa-solid fa-trophy mr-1.5 text-school-gold"></i>Phong trào & Ngoại khóa
+                    </button>
+                    <button onclick="navigateToSection('goc-chia-se')" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-school-blue hover:bg-blue-50 transition-colors">
+                        <i class="fa-solid fa-comments mr-1.5 text-emerald-500"></i>Góc chia sẻ
+                    </button>
+                    <div class="w-px h-6 bg-slate-200 mx-2"></div>
+                    <button id="nav-admin-btn" onclick="switchView('admin')" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-school-blue text-white hover:bg-school-dark shadow-md hover:shadow-lg transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-shield-halved text-amber-300"></i>
+                        <span>Quản trị (Admin)</span>
+                    </button>
+                </nav>
+
+                <!-- Nút Menu Mobile -->
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-lg text-slate-700 hover:bg-slate-100 focus:outline-none">
+                    <i id="mobile-menu-icon" class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu thả xuống trên Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 pt-2 pb-4 space-y-2 shadow-lg">
+            <button onclick="navigateToSection('gioi-thieu'); toggleMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-school-blue">
+                <i class="fa-solid fa-school mr-2 text-school-light"></i>Giới thiệu trường
+            </button>
+            <button onclick="navigateToSection('phong-trao'); toggleMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-school-blue">
+                <i class="fa-solid fa-trophy mr-2 text-school-gold"></i>Phong trào & Ngoại khóa
+            </button>
+            <button onclick="navigateToSection('goc-chia-se'); toggleMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-school-blue">
+                <i class="fa-solid fa-comments mr-2 text-emerald-500"></i>Góc chia sẻ cộng đồng
+            </button>
+            <button onclick="switchView('admin'); toggleMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl text-sm font-bold bg-school-blue text-white shadow-sm flex items-center gap-2">
+                <i class="fa-solid fa-shield-halved text-amber-300"></i>Quản trị (Admin)
+            </button>
+        </div>
+    </header>
+
+    <!-- ================= NỘI DUNG CHÍNH ================= -->
+    <main class="flex-grow">
+
+        <!-- ==================== PHẦN 1: TRANG CHỦ (INDEX) ==================== -->
+        <div id="view-index" class="fade-in">
+
+            <!-- 1.1 BANNER (HERO SECTION) -->
+            <!-- HƯỚNG DẪN THAY ẢNH THẬT: Đổi đường dẫn src trong thẻ <img> bên dưới thành 'images/cong-truong.jpg' -->
+            <section id="top" class="relative w-full h-[500px] md:h-[580px] overflow-hidden bg-school-dark">
+                <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=80"
+                     onerror="this.src='https://placehold.co/1600x600/1e3a8a/ffffff?text=THPT+Le+Duan+Tay+Ninh'"
+                     alt="Sân trường THPT Lê Duẩn"
+                     class="absolute inset-0 w-full h-full object-cover opacity-40">
+                <div class="absolute inset-0 bg-gradient-to-t from-school-dark via-school-blue/50 to-transparent"></div>
+                
+                <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex flex-col justify-center items-center text-center">
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs md:text-sm font-semibold mb-6 backdrop-blur-sm">
+                        <i class="fa-solid fa-star text-amber-300"></i>
+                        Niên khóa 2023 – 2026 • Tập thể 12A2
+                    </span>
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight max-w-4xl drop-shadow-lg">
+                        3 Năm Gắn Bó <br class="hidden sm:block">
+                        <span class="text-amber-300">Tự Hào Học Sinh THPT Lê Duẩn</span>
+                    </h1>
+                    <p class="mt-5 text-base sm:text-lg text-blue-100 max-w-2xl leading-relaxed">
+                        Nơi lưu giữ những kỷ niệm đẹp nhất của tuổi học trò, những bài học quý giá và tinh thần đoàn kết dưới mái trường thân yêu tại Tây Ninh.
+                    </p>
+                    <div class="mt-8 flex flex-wrap justify-center gap-4">
+                        <button onclick="navigateToSection('goc-chia-se')" class="px-7 py-3.5 rounded-xl bg-school-gold hover:bg-school-goldHover text-slate-900 font-bold text-sm md:text-base shadow-lg hover:shadow-xl transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-pen-to-square"></i>Đăng bài chia sẻ ngay
+                        </button>
+                        <button onclick="navigateToSection('gioi-thieu')" class="px-7 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/30 font-semibold text-sm md:text-base backdrop-blur-sm transition-all">
+                            Khám phá ngôi trường
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ghi chú nhỏ về ảnh minh họa -->
+            <div class="bg-amber-50 border-b border-amber-200 py-2.5 px-4 text-center text-xs md:text-sm text-amber-800">
+                <i class="fa-solid fa-circle-info mr-1.5"></i>
+                <strong>Ghi chú thuyết trình:</strong> Các ảnh minh họa hiện dùng ảnh thật tạm thời từ Unsplash. Nhóm có thể dễ dàng thay bằng ảnh chụp thật tại trường bằng cách bỏ ảnh vào thư mục <code>images/</code> và đổi đường dẫn trong mã nguồn.
+            </div>
+
+            <!-- 1.2 MỤC GIỚI THIỆU VỀ TRƯỜNG -->
+            <section id="gioi-thieu" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                    <!-- Cột hình ảnh -->
+                    <div class="lg:col-span-6 relative">
+                        <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+                            <!-- Thay ảnh thật bằng: images/gioi-thieu-truong.jpg -->
+                            <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1000&q=80"
+                                 onerror="this.src='https://placehold.co/800x600/e2e8f0/1e40af?text=Lop+Hoc+THPT+Le+Duan'"
+                                 alt="Lớp học THPT Lê Duẩn"
+                                 class="w-full h-[320px] sm:h-[400px] object-cover hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <!-- Thẻ nổi bật nhỏ -->
+                        <div class="hidden sm:flex items-center gap-4 bg-white p-4 rounded-2xl shadow-xl border border-slate-100 absolute -bottom-6 -right-4 max-w-xs">
+                            <div class="w-12 h-12 rounded-xl bg-blue-100 text-school-blue flex items-center justify-center text-xl flex-shrink-0">
+                                <i class="fa-solid fa-heart"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-slate-800 text-sm">Tập thể 12A2 thân thương</p>
+                                <p class="text-xs text-slate-500">Đoàn kết • Sáng tạo • Bản lĩnh</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cột nội dung -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <div>
+                            <span class="text-school-blue font-bold text-sm uppercase tracking-wider">Về mái trường của chúng em</span>
+                            <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-2 leading-tight">
+                                Hành trình 3 năm thanh xuân tại THPT Lê Duẩn
+                            </h2>
+                        </div>
+                        <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                            Mái trường <strong>THPT Lê Duẩn (Tây Ninh)</strong> không chỉ là nơi truyền đạt tri thức mà còn là ngôi nhà thứ hai đã nuôi dưỡng ước mơ và hoài bão của biết bao thế hệ học sinh. Với truyền thống hiếu học, kỷ cương và tình thương, nhà trường luôn tạo điều kiện tốt nhất để mỗi học sinh phát triển toàn diện cả về trí tuệ lẫn nhân cách.
+                        </p>
+                        <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                            Suốt 3 năm cấp ba từ những ngày đầu bỡ ngỡ bước vào cổng trường đến khi trở thành những anh chị khối 12 của tập thể <strong>12A2</strong>, chúng em đã nhận được sự dìu dắt tận tâm từ quý thầy cô cùng những kỷ niệm khó quên bên bạn bè.
+                        </p>
+
+                        <!-- 3 Thẻ thống kê nhỏ -->
+                        <div class="grid grid-cols-3 gap-4 pt-2">
+                            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm text-center">
+                                <div class="text-2xl sm:text-3xl font-extrabold text-school-blue">3</div>
+                                <div class="text-xs font-medium text-slate-500 mt-1">Năm gắn bó</div>
+                            </div>
+                            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm text-center">
+                                <div class="text-2xl sm:text-3xl font-extrabold text-school-gold">12A2</div>
+                                <div class="text-xs font-medium text-slate-500 mt-1">Tập thể lớp</div>
+                            </div>
+                            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm text-center">
+                                <div class="text-2xl sm:text-3xl font-extrabold text-emerald-600">100%</div>
+                                <div class="text-xs font-medium text-slate-500 mt-1">Nhiệt huyết</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 1.3 MỤC PHONG TRÀO HỌC TẬP & HOẠT ĐỘNG NGOẠI KHÓA -->
+            <section id="phong-trao" class="py-16 md:py-24 bg-white border-y border-slate-200">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-3xl mx-auto mb-12 md:mb-16">
+                        <span class="text-school-blue font-bold text-sm uppercase tracking-wider">Dấu ấn tuổi học trò</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-2">
+                            Phong trào học tập & Hoạt động ngoại khóa
+                        </h2>
+                        <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                            Học hết sức, chơi hết mình – những khoảnh khắc năng động và đầy sắc màu của học sinh Trường THPT Lê Duẩn.
+                        </p>
+                    </div>
+
+                    <!-- Grid 4 thẻ hoạt động -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+                        
+                        <!-- Card 1: Học tập & Ôn thi -->
+                        <article class="group bg-school-bg rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                            <div class="relative h-48 overflow-hidden">
+                                <!-- Thay ảnh thật bằng: images/hoc-tap.jpg -->
+                                <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=600&q=80"
+                                     onerror="this.src='https://placehold.co/600x400/1e40af/ffffff?text=Phong+Trao+Hoc+Tap'"
+                                     alt="Phong trào học tập và ôn thi"
+                                     class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-school-blue text-white text-xs font-semibold shadow">Học tập</span>
+                            </div>
+                            <div class="p-5 flex-grow flex flex-col">
+                                <h3 class="font-bold text-lg text-slate-900 group-hover:text-school-blue transition-colors">Phong trào học tập & Ôn thi</h3>
+                                <p class="text-slate-600 text-sm mt-2 leading-relaxed flex-grow">
+                                    Các nhóm "Đôi bạn cùng tiến", giờ tự học sôi nổi và tinh thần quyết tâm chinh phục kỳ thi tốt nghiệp THPT.
+                                </p>
+                            </div>
+                        </article>
+
+                        <!-- Card 2: Văn nghệ - Chào cờ -->
+                        <article class="group bg-school-bg rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                            <div class="relative h-48 overflow-hidden">
+                                <!-- Thay ảnh thật bằng: images/van-nghe.jpg -->
+                                <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80"
+                                     onerror="this.src='https://placehold.co/600x400/f59e0b/ffffff?text=Van+Nghe+Chao+Co'"
+                                     alt="Hoạt động Văn nghệ - Chào cờ"
+                                     class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-school-gold text-slate-900 text-xs font-semibold shadow">Văn nghệ</span>
+                            </div>
+                            <div class="p-5 flex-grow flex flex-col">
+                                <h3 class="font-bold text-lg text-slate-900 group-hover:text-school-blue transition-colors">Văn nghệ & Chào cờ</h3>
+                                <p class="text-slate-600 text-sm mt-2 leading-relaxed flex-grow">
+                                    Những tiết mục văn nghệ chào mừng 20/11, 26/3 rực rỡ sắc màu và những buổi chào cờ đầu tuần giàu ý nghĩa.
+                                </p>
+                            </div>
+                        </article>
+
+                        <!-- Card 3: Giải thể thao học đường -->
+                        <article class="group bg-school-bg rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                            <div class="relative h-48 overflow-hidden">
+                                <!-- Thay ảnh thật bằng: images/the-thao.jpg -->
+                                <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=600&q=80"
+                                     onerror="this.src='https://placehold.co/600x400/10b981/ffffff?text=The+Thao+Hoc+Duong'"
+                                     alt="Giải thể thao học đường"
+                         
