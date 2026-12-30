@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="vi" class="scroll-smooth">
 <head>
@@ -130,7 +130,7 @@
                 <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=80"
                      onerror="this.src='https://placehold.co/1600x600/1e3a8a/ffffff?text=THPT+Le+Duan+Tay+Ninh'"
                      alt="Sân trường THPT Lê Duẩn"
-                     class="absolute inset-0 w-full h-full object-cover opacity-40">
+                    class="absolute inset-0 w-full h-full object-cover opacity-40">
                 <div class="absolute inset-0 bg-gradient-to-t from-school-dark via-school-blue/50 to-transparent"></div>
                 
                 <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex flex-col justify-center items-center text-center">
@@ -279,4 +279,669 @@
                                 <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=600&q=80"
                                      onerror="this.src='https://placehold.co/600x400/10b981/ffffff?text=The+Thao+Hoc+Duong'"
                                      alt="Giải thể thao học đường"
-                         
+                                     class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-semibold shadow">Thể thao</span>
+                            </div>
+                            <div class="p-5 flex-grow flex flex-col">
+                                <h3 class="font-bold text-lg text-slate-900 group-hover:text-school-blue transition-colors">Giải thể thao học đường</h3>
+                                <p class="text-slate-600 text-sm mt-2 leading-relaxed flex-grow">
+                                    Sôi động các trận bóng đá, bóng chuyền, cầu lông với tinh thần thể thao cao thượng và tiếng reo hò cổ vũ.
+                                    </p>
+                            </div>
+                        </article>
+
+                        <!-- Card 4: Tình nguyện & Hướng nghiệp -->
+                        <article class="group bg-school-bg rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                            <div class="relative h-48 overflow-hidden">
+                                <!-- Thay ảnh thật bằng: images/tinh-nguyen.jpg -->
+                                <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=80"
+                                     onerror="this.src='https://placehold.co/600x400/8b5cf6/ffffff?text=Tinh+Nguyen+Huong+Nghiep'"
+                                     alt="Hoạt động tình nguyện và hướng nghiệp"
+                                     class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-purple-600 text-white text-xs font-semibold shadow">Ngoại khóa</span>
+                            </div>
+                            <div class="p-5 flex-grow flex flex-col">
+                                <h3 class="font-bold text-lg text-slate-900 group-hover:text-school-blue transition-colors">Tình nguyện & Hướng nghiệp</h3>
+                                <p class="text-slate-600 text-sm mt-2 leading-relaxed flex-grow">
+                                    Các chiến dịch Hoa phượng đỏ, Chủ nhật xanh và buổi tư vấn chọn ngành nghề tương lai cho học sinh khối 12.
+                                </p>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- 1.4 MỤC GÓC CHIA SẺ CỘNG ĐỒNG (AI CŨNG CÓ THỂ ĐĂNG BÀI) -->
+            <section id="goc-chia-se" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-school-blue font-bold text-sm uppercase tracking-wider">Không gian mở</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-2">
+                        Góc chia sẻ cộng đồng
+                    </h2>
+                    <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                        Học sinh, thầy cô hay cựu học sinh đều có thể đăng bài viết kèm <strong>ảnh thật</strong> để lưu giữ kỷ niệm tại THPT Lê Duẩn.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+                    
+                    <!-- Cột trái: Form đăng bài mới -->
+                    <div class="lg:col-span-5 lg:sticky lg:top-24">
+                        <div class="bg-white rounded-3xl shadow-lg border border-slate-200 p-6 sm:p-7">
+                            <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2 mb-5">
+                                <span class="w-9 h-9 rounded-xl bg-blue-100 text-school-blue flex items-center justify-center text-base">
+                                    <i class="fa-solid fa-feather-pointed"></i>
+                                </span>
+                                Chia sẻ câu chuyện của bạn
+                            </h3>
+
+                            <form id="post-form" onsubmit="handleCreatePost(event)" class="space-y-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1.5 uppercase">Họ và tên <span class="text-red-500">*</span></label>
+                                        <input type="text" id="post-author" required placeholder="VD: Nguyễn Minh Anh"
+                                               class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-school-light focus:border-school-light outline-none text-sm transition-all">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1.5 uppercase">Lớp / Vai trò <span class="text-red-500">*</span></label>
+                                        <input type="text" id="post-role" required placeholder="VD: Học sinh 12A2"
+                                               class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-school-light focus:border-school-light outline-none text-sm transition-all">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1.5 uppercase">Tiêu đề bài viết <span class="text-red-500">*</span></label>
+                                    <input type="text" id="post-title" required placeholder="VD: Kỷ niệm buổi chào cờ đáng nhớ..."
+                                           class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-school-light focus:border-school-light outline-none text-sm transition-all">
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1.5 uppercase">Nội dung chia sẻ <span class="text-red-500">*</span></label>
+                                    <textarea id="post-content" rows="4" required placeholder="Hãy viết những dòng tâm sự, kỷ niệm hoặc lời chúc gửi đến thầy cô và bạn bè..."
+                                              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-school-light focus:border-school-light outline-none text-sm transition-all resize-none"></textarea>
+                                </div>
+
+                                <!-- Khu vực chọn ảnh thật đính kèm -->
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1.5 uppercase">Ảnh thật đính kèm (tùy chọn)</label>
+                                    <label for="post-image-input" class="flex flex-col items-center justify-center w-full h-28 border-2 border-dashed border-slate-300 rounded-xl cursor-pointer bg-slate-50 hover:bg-blue-50 hover:border-school-light transition-colors">
+                                        <div class="flex flex-col items-center justify-center pt-2 pb-2 text-center px-3">
+                                            <i class="fa-solid fa-cloud-arrow-up text-2xl text-school-light mb-1"></i>
+                                            <p class="text-xs font-semibold text-slate-600">Nhấn để tải ảnh từ máy tính/điện thoại</p>
+                                            <p class="text-[11px] text-slate-400">Hỗ trợ PNG, JPG, JPEG (khuyên dùng &lt; 2MB)</p>
+                                        </div>
+                                        <input id="post-image-input" type="file" accept="image/*" class="hidden" onchange="previewSelectedImage(event)">
+                                    </label>
+                                    <!-- Khung xem trước ảnh (Preview) -->
+                                    <div id="image-preview-container" class="hidden mt-3 relative rounded-xl overflow-hidden border border-slate-200">
+                                        <img id="image-preview" src="" alt="Xem trước ảnh" class="w-full max-h-48 object-cover">
+                                        <button type="button" onclick="clearSelectedImage()" title="Bỏ ảnh này"
+                                                class="absolute top-2 right-2 w-8 h-8 rounded-full bg-red-600/90 hover:bg-red-700 text-white flex items-center justify-center shadow-md transition-colors">
+                                            <i class="fa-solid fa-xmark"></i>
+                                        </button>
+                                    </div>
+                                    </div>
+
+                                <button type="submit" class="w-full py-3 rounded-xl bg-school-blue hover:bg-school-dark text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                    Đăng bài viết lên bảng tin
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Cột phải: Danh sách các bài viết đã đăng -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                            <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                                <i class="fa-solid fa-newspaper text-school-gold"></i>
+                                Bài viết mới nhất
+                            </h3>
+                            <span id="public-post-count" class="px-3 py-1 rounded-full bg-blue-100 text-school-blue text-xs font-bold">0 bài viết</span>
+                        </div>
+
+                        <!-- Danh sách bài đăng sẽ được render bằng JavaScript tại đây -->
+                        <div id="posts-feed" class="space-y-6"></div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== PHẦN 2: TRANG QUẢN TRỊ (ADMIN) ==================== -->
+        <div id="view-admin" class="hidden fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+            
+            <!-- Nút quay lại Trang chủ -->
+            <div class="mb-6">
+                <button onclick="switchView('index')" class="inline-flex items-center gap-2 text-sm font-semibold text-school-blue hover:text-school-dark transition-colors">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Quay lại Trang chủ (Index)
+                </button>
+            </div>
+
+            <!-- 2.1 Màn hình Đăng nhập Admin -->
+            <div id="admin-login-section" class="max-w-md mx-auto bg-white rounded-3xl shadow-xl border border-slate-200 p-8">
+                <div class="text-center mb-6">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-school-blue to-school-dark text-amber-300 flex items-center justify-center text-2xl mx-auto shadow-md mb-4">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h2 class="text-2xl font-extrabold text-slate-900">Đăng nhập Quản trị</h2>
+                    <p class="text-sm text-slate-500 mt-1">Điều phối và kiểm duyệt bài đăng học sinh</p>
+                </div>
+
+                <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5 uppercase">Tài khoản</label>
+                        <input type="text" id="admin-username" required placeholder="Nhập tài khoản admin"
+                               class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-school-light outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5 uppercase">Mật khẩu</label>
+                        <input type="password" id="admin-password" required placeholder="Nhập mật khẩu"
+                               class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-school-light outline-none text-sm">
+                    </div>
+                    <p id="login-error" class="hidden text-xs font-semibold text-red-600 bg-red-50 p-3 rounded-lg border border-red-200">
+                        <i class="fa-solid fa-triangle-exclamation mr-1"></i> Sai tài khoản hoặc mật khẩu!
+                    </p>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-school-blue hover:bg-school-dark text-white font-bold text-sm shadow-md transition-all">
+                        Đăng nhập hệ thống
+                    </button>
+                </form>
+
+                <!-- Gợi ý tài khoản demo cho thầy cô và nhóm dễ test -->
+                <div class="mt-6 p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-1">
+                    <p class="font-bold"><i class="fa-solid fa-key mr-1"></i>Tài khoản mẫu (Demo):</p>
+                    <p>Tài khoản: <code class="bg-white px-1.5 py-0.5 rounded font-bold">admin</code></p>
+                    <p>Mật khẩu: <code class="bg-white px-1.5 py-0.5 rounded font-bold">leduan123</code></p>
+                </div>
+            </div>
+
+            <!-- 2.2 Bảng điều khiển Admin (Sau khi đăng nhập) -->
+            <div id="admin-dashboard-section" class="hidden space-y-8">
+                <!-- Header Dashboard -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl shadow-sm border border-slate-200">
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-sliders text-school-blue"></i>
+                            Bảng điều phối bài đăng
+                        </h2>
+                        <p class="text-sm text-slate-500 mt-1">Xin chào <strong>Admin THPT Lê Duẩn</strong>. Mọi thao tác xóa sẽ đồng bộ ngay sang Trang chủ.</p>
+                    </div>
+                    <button onclick="handleAdminLogout()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-red-50 text-slate-700 hover:text-red-600 font-bold text-sm border border-slate-200 transition-colors flex items-center gap-2 self-start sm:self-auto">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        Đăng xuất
+                    </button>
+                </div>
+
+                <!-- Thống kê nhanh -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-blue-100 text-school-blue flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-file-lines"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-slate-500 uppercase">Tổng số bài đăng</p>
+                            <p id="stat-total-posts" class="text-3xl font-extrabold text-slate-900">0</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-image"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-slate-500 uppercase">Bài có ảnh đính kèm</p>
+                            <p id="stat-image-posts" class="text-3xl font-extrabold text-slate-900">0</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-slate-500 uppercase">Trạng thái lưu trữ</p>
+                            <p class="text-sm font-bold text-emerald-700 mt-1">Đồng bộ LocalStorage</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bảng quản lý danh sách bài viết -->
+                <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600 uppercase tracking-wider">
+                                    <th class="py-4 px-5">Ảnh</th>
+                                    <th class="py-4 px-5">Tiêu đề & Nội dung</th>
+                                    <th class="py-4 px-5">Người đăng</th>
+                                    <th class="py-4 px-5">Thời gian</th>
+                                    <th class="py-4 px-5 text-right">Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-posts-table" class="divide-y divide-slate-200 text-sm">
+                                <!-- Các dòng bài đăng được render bằng JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="admin-empty-state" class="hidden p-12 text-center text-slate-500">
+                        <i class="fa-regular fa-folder-open text-4xl mb-3 text-slate-300"></i>
+                        <p class="font-medium">Hiện chưa có bài viết nào trên hệ thống.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-school-dark text-blue-100 py-10 mt-auto border-t-4 border-school-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-left">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-amber-300">
+                        <i class="fa-solid fa-graduation-cap text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-extrabold text-white text-base">TRƯỜNG THPT LÊ DUẨN - TÂY NINH</h4>
+                        <p class="text-xs text-blue-200">Sản phẩm web theo nhóm (2 học sinh lớp 12A2)</p>
+                    </div>
+                </div>
+                <div class="text-xs text-blue-200 space-y-1">
+                    <p>© 2026 Dự án học tập lớp 12A2 • THPT Lê Duẩn, Tây Ninh.</p>
+                    <p>Xây dựng bằng HTML5, Tailwind CSS & JavaScript (LocalStorage).</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= HỘP THOẠI XÁC NHẬN XÓA (THAY CHO CONFIRM MẶC ĐỊNH) ================= -->
+    <div id="delete-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 text-center fade-in">
+            <div class="w-14 h-14 rounded-full bg-red-100 text-red-600 flex items-center justify-center text-2xl mx-auto mb-4">
+                <i class="fa-solid fa-trash-can"></i>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">Xác nhận xóa bài đăng?</h3>
+            <p class="text-sm text-slate-600 mt-2">Bài viết này sẽ bị xóa vĩnh viễn khỏi cả trang Admin và Trang chủ (Index).</p>
+            <div class="flex gap-3 mt-6">
+                <button onclick="closeDeleteModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-colors">
+                    Hủy bỏ
+                </button>
+                <button id="confirm-delete-btn" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow-md transition-colors">
+                    Xóa ngay
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= THÔNG BÁO TOAST ================= -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-5 py-3.5 rounded-xl shadow-xl text-white text-sm font-semibold flex items-center gap-2.5 transition-all">
+        <i id="toast-icon" class="fa-solid fa-circle-check"></i>
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- ================= XỬ LÝ JAVASCRIPT ================= -->
+    <script>
+        // Khóa lưu trữ dữ liệu trong localStorage
+        const STORAGE_KEY = 'thpt_leduan_posts_v1';
+        const ADMIN_AUTH_KEY = 'thpt_leduan_admin_logged_in';
+
+        // Biến tạm lưu ảnh đang chọn dưới dạng Base64 Data URL
+        let currentSelectedImageDataUrl = '';
+        // Biến tạm lưu ID bài viết sắp xóa
+        let pendingDeletePostId = null;
+
+        // Dữ liệu bài viết mẫu ban đầu (để demo ngay khi mở trang lần đầu)
+        const DEFAULT_POSTS = [
+            {
+                id: 'post-mau-1',
+                author: 'Nguyễn Minh Trung',
+                role: 'Học sinh 12A2',
+                title: 'Khoảnh khắc khó quên cùng tập thể 12A2',
+                content: 'Vậy là chỉ còn vài tháng nữa thôi là tụi mình phải rời xa mái trường THPT Lê Duẩn thân yêu. Cảm ơn thầy cô và các bạn 12A2 đã luôn đồng hành, tạo nên 3 năm thanh xuân rực rỡ và đáng nhớ nhất!',
+                image: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80',
+                createdAt: '28/12/2026 • 19:30'
+            },
+            {
+                id: 'post-mau-2',
+                author: 'Trần Ngọc Thảo Vy',
+                role: 'Học sinh 12A2',
+                title: 'Quyết tâm chinh phục kỳ thi Tốt nghiệp THPT',
+                content: 'Những buổi chiều cùng nhau ôn bài ở thư viện và giải đề môn Toán, Ngữ văn thật sự rất áp lực nhưng cũng đầy ắp tiếng cười. Chúc tất cả các sĩ tử khối 12 trường THPT Lê Duẩn đều đạt kết quả thật cao nhé!',
+                image: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=900&q=80',
+                createdAt: '25/12/2026 • 15:45'
+            }
+        ];
+
+        // --- 1. HÀM LẤY & LƯU DỮ LIỆU ---
+        function getPosts() {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_POSTS));
+                return [...DEFAULT_POSTS];
+            }
+            try {
+                return JSON.parse(raw);
+            } catch (e) {
+                return [...DEFAULT_POSTS];
+            }
+        }
+
+        function savePosts(posts) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+        }
+
+        // --- 2. ĐIỀU HƯỚNG GIỮA TRANG INDEX VÀ ADMIN ---
+        function switchView(viewName) {
+            const indexView = document.getElementById('view-index');
+            const adminView = document.getElementById('view-admin');
+
+            if (viewName === 'admin') {
+                indexView.classList.add('hidden');
+                adminView.classList.remove('hidden');
+                updateAdminUI();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                adminView.classList.add('hidden');
+                indexView.classList.remove('hidden');
+                renderPublicPosts();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function navigateToSection(sectionId) {
+            // Đảm bảo đang ở trang Index trước khi cuộn đến mục
+            const indexView = document.getElementById('view-index');
+            if (indexView.classList.contains('hidden')) {
+                switchView('index');
+                setTimeout(() => {
+                    const el = document.getElementById(sectionId);
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                }, 100);
+            } else {
+                const el = document.getElementById(sectionId);
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            menu.classList.toggle('hidden');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-xmark');
+        }
+        // --- 3. XỬ LÝ TẢI & XEM TRƯỚC ẢNH THẬT (FileReader) ---
+        function previewSelectedImage(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+                showToast('Vui lòng chỉ chọn tệp hình ảnh (JPG, PNG...)', 'error');
+                event.target.value = '';
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                currentSelectedImageDataUrl = e.target.result;
+                document.getElementById('image-preview').src = currentSelectedImageDataUrl;
+                document.getElementById('image-preview-container').classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearSelectedImage() {
+            currentSelectedImageDataUrl = '';
+            document.getElementById('post-image-input').value = '';
+            document.getElementById('image-preview').src = '';
+            document.getElementById('image-preview-container').classList.add('hidden');
+        }
+
+        // --- 4. TẠO BÀI ĐĂNG MỚI TỪ TRANG INDEX ---
+        function handleCreatePost(event) {
+            event.preventDefault();
+
+            const author = document.getElementById('post-author').value.trim();
+            const role = document.getElementById('post-role').value.trim();
+            const title = document.getElementById('post-title').value.trim();
+            const content = document.getElementById('post-content').value.trim();
+
+            if (!author || !role || !title || !content) {
+                showToast('Vui lòng điền đầy đủ các thông tin bắt buộc.', 'error');
+                return;
+            }
+
+            // Tạo chuỗi ngày giờ hiện tại
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('vi-VN');
+            const timeStr = now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+
+            const newPost = {
+                id: 'post-' + Date.now(),
+                author,
+                role,
+                title,
+                content,
+                image: currentSelectedImageDataUrl || '',
+                createdAt: `${dateStr} • ${timeStr}`
+            };
+
+            const posts = getPosts();
+            posts.unshift(newPost); // Thêm lên đầu danh sách
+            savePosts(posts);
+
+            // Reset form & ảnh xem trước
+            document.getElementById('post-form').reset();
+            clearSelectedImage();
+
+            // Cập nhật lại giao diện
+            renderPublicPosts();
+            showToast('Đăng bài thành công! Bài viết đã hiển thị trên bảng tin.', 'success');
+        }
+
+        // Hàm chống XSS đơn giản khi hiển thị nội dung người dùng nhập
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // --- 5. HIỂN THỊ DANH SÁCH BÀI VIẾT TRÊN TRANG INDEX ---
+        function renderPublicPosts() {
+            const posts = getPosts();
+            const feedEl = document.getElementById('posts-feed');
+            const countEl = document.getElementById('public-post-count');
+
+            countEl.textContent = `${posts.length} bài viết`;
+
+            if (posts.length === 0) {
+                feedEl.innerHTML = `
+                    <div class="bg-white rounded-3xl border border-slate-200 p-12 text-center text-slate-500">
+                        <i class="fa-regular fa-comment-dots text-4xl text-slate-300 mb-3"></i>
+                        <p class="font-semibold">Chưa có bài viết nào.</p>
+                        <p class="text-sm mt-1">Hãy là người đầu tiên chia sẻ kỷ niệm về THPT Lê Duẩn!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            feedEl.innerHTML = posts.map(post => `
+                <article class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-md transition-shadow">
+                    <div class="p-6">
+                        <!-- Thông tin người đăng -->
+                        <div class="flex items-center justify-between gap-3 mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-full bg-gradient-to-br from-school-blue to-school-light text-white font-bold flex items-center justify-center text-base shadow-sm flex-shrink-0">
+                                    ${escapeHTML(post.author.charAt(0).toUpperCase())}
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 text-sm">${escapeHTML(post.author)}</h4>
+                                    <div class="flex items-center gap-2 text-xs text-slate-500">
+                                        <span class="px-2 py-0.5 rounded-full bg-blue-50 text-school-blue font-semibold">${escapeHTML(post.role)}</span>
+                                        <span>• ${escapeHTML(post.createdAt)}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tiêu đề & Nội dung -->
+                        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-2">${escapeHTML(post.title)}</h3>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed whitespace-pre-line">${escapeHTML(post.content)}</p>
+                    </div>
+
+                    <!-- Ảnh thật đính kèm (nếu có) -->
+                    ${post.image ? `
+                        <div class="px-6 pb-6">
+                            <div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-50">
+                                <img src="${post.image}"
+                                     onerror="this.src='https://placehold.co/800x500/e2e8f0/64748b?text=Khong+the+tai+anh'"
+                                     alt="${escapeHTML(post.title)}"
+                                     class="w-full max-h-[420px] object-cover">
+                            </div>
+                        </div>
+                    ` : ''}
+                </article>
+            `).join('');
+        }
+
+        // --- 6. XỬ LÝ ĐĂNG NHẬP / ĐĂNG XUẤT ADMIN ---
+        function handleAdminLogin(event) {
+            event.preventDefault();
+            const user = document.getElementById('admin-username').value.trim();
+            const pass = document.getElementById('admin-password').value.trim();
+            const errorEl = document.getElementById('login-error');
+
+            // Tài khoản demo: admin / leduan123
+            if (user === 'admin' && pass === 'leduan123') {
+                sessionStorage.setItem(ADMIN_AUTH_KEY, 'true');
+                errorEl.classList.add('hidden');
+                updateAdminUI();
+                showToast('Đăng nhập trang Quản trị thành công!', 'success');
+            } else {
+                errorEl.classList.remove('hidden');
+            }
+        }
+
+        function handleAdminLogout() {
+            sessionStorage.removeItem(ADMIN_AUTH_KEY);
+            updateAdminUI();
+            showToast('Đã đăng xuất khỏi trang Quản trị.', 'info');
+        }
+
+        function updateAdminUI() {
+            const isLoggedIn = sessionStorage.getItem(ADMIN_AUTH_KEY) === 'true';
+            const loginSection = document.getElementById('admin-login-section');
+            const dashboardSection = document.getElementById('admin-dashboard-section');
+            if (isLoggedIn) {
+                loginSection.classList.add('hidden');
+                dashboardSection.classList.remove('hidden');
+                renderAdminDashboard();
+            } else {
+                loginSection.classList.remove('hidden');
+                dashboardSection.classList.add('hidden');
+            }
+        }
+
+        // --- 7. HIỂN THỊ BẢNG ĐIỀU PHỐI ADMIN & XÓA BÀI ---
+        function renderAdminDashboard() {
+            const posts = getPosts();
+            const tableBody = document.getElementById('admin-posts-table');
+            const emptyState = document.getElementById('admin-empty-state');
+
+            // Cập nhật thống kê nhanh
+            const imageCount = posts.filter(p => Boolean(p.image)).length;
+            document.getElementById('stat-total-posts').textContent = posts.length;
+            document.getElementById('stat-image-posts').textContent = imageCount;
+
+            if (posts.length === 0) {
+                tableBody.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            tableBody.innerHTML = posts.map(post => `
+                <tr class="hover:bg-slate-50 transition-colors">
+                    <td class="py-4 px-5 w-24">
+                        ${post.image
+                            ? `<img src="${post.image}" onerror="this.src='https://placehold.co/100x100/e2e8f0/64748b?text=Anh'" class="w-16 h-12 object-cover rounded-lg border border-slate-200">`
+                            : `<div class="w-16 h-12 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-400 text-xs">Không có</div>`
+                        }
+                    </td>
+                    <td class="py-4 px-5 max-w-xs">
+                        <p class="font-bold text-slate-900 truncate">${escapeHTML(post.title)}</p>
+                        <p class="text-xs text-slate-500 line-clamp-2 mt-0.5">${escapeHTML(post.content)}</p>
+                    </td>
+                    <td class="py-4 px-5 whitespace-nowrap">
+                        <p class="font-semibold text-slate-800">${escapeHTML(post.author)}</p>
+                        <p class="text-xs text-school-blue font-medium">${escapeHTML(post.role)}</p>
+                    </td>
+                    <td class="py-4 px-5 whitespace-nowrap text-xs text-slate-500">
+                        ${escapeHTML(post.createdAt)}
+                    </td>
+                    <td class="py-4 px-5 text-right whitespace-nowrap">
+                        <button onclick="openDeleteModal('${post.id}')" class="px-3.5 py-2 rounded-lg bg-red-50 hover:bg-red-600 text-red-600 hover:text-white font-bold text-xs transition-colors inline-flex items-center gap-1.5 border border-red-200 hover:border-red-600">
+                            <i class="fa-solid fa-trash-can"></i>
+                            Xóa bài
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function openDeleteModal(postId) {
+            pendingDeletePostId = postId;
+            document.getElementById('delete-modal').classList.remove('hidden');
+        }
+
+        function closeDeleteModal() {
+            pendingDeletePostId = null;
+            document.getElementById('delete-modal').classList.add('hidden');
+        }
+
+        document.getElementById('confirm-delete-btn').addEventListener('click', function () {
+            if (!pendingDeletePostId) return;
+
+            const updatedPosts = getPosts().filter(p => p.id !== pendingDeletePostId);
+            savePosts(updatedPosts);
+
+            closeDeleteModal();
+            renderAdminDashboard();
+            renderPublicPosts();
+            showToast('Đã xóa bài viết khỏi hệ thống!', 'success');
+        });
+
+        // --- 8. HÀM HIỂN THỊ THÔNG BÁO TOAST ---
+        let toastTimeout;
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            const iconEl = document.getElementById('toast-icon');
+
+            toast.className = 'fixed bottom-5 right-5 z-50 px-5 py-3.5 rounded-xl shadow-xl text-white text-sm font-semibold flex items-center gap-2.5 fade-in';
+            if (type === 'success') {
+                toast.classList.add('bg-emerald-600');
+                iconEl.className = 'fa-solid fa-circle-check';
+            } else if (type === 'error') {
+                toast.classList.add('bg-red-600');
+                iconEl.className = 'fa-solid fa-circle-exclamation';
+            } else {
+                toast.classList.add('bg-school-blue');
+                iconEl.className = 'fa-solid fa-circle-info';
+            }
+
+            msgEl.textContent = message;
+            toast.classList.remove('hidden');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Khởi chạy hiển thị bài viết khi tải trang lần đầu
+        window.addEventListener('DOMContentLoaded', () => {
+            renderPublicPosts();
+        });
+    </script>
+</body>
+</html>
